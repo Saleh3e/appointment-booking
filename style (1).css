@@ -1,0 +1,41 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Tahoma, Arial, sans-serif; background: #f2f5f7; color: #1d2b36; }
+header { background: #173a4d; color: #fff; padding: 16px; text-align: center; }
+header h1 { margin: 0 0 4px; font-size: 1.5rem; }
+header p { margin: 0; }
+main { max-width: 850px; margin: auto; padding: 16px; }
+footer { text-align: center; padding: 12px; font-size: 0.85rem; }
+
+#steps { display: flex; gap: 8px; list-style: none; padding: 0; }
+#steps li { flex: 1; background: #fff; border: 1px solid #ccd5da; border-radius: 6px; padding: 8px; text-align: center; }
+#steps li.active { border-color: #0b7a80; background: #dff1f1; font-weight: bold; }
+
+section { background: #fff; border-radius: 8px; padding: 16px; }
+h2 { margin-top: 0; }
+button { font: inherit; cursor: pointer; border: 1px solid #0b7a80; border-radius: 6px; padding: 10px; }
+button:disabled { cursor: not-allowed; }
+
+#options { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+#options button, #back, form button { background: #0b7a80; color: #fff; }
+#back { margin-top: 16px; }
+
+#booking { display: flex; gap: 16px; align-items: flex-start; }
+#booking > div { flex: 2; }
+#slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.slot.free { background: #e0f5e6; border-color: #23884a; }
+.slot.booked { background: #fbe0e0; border-color: #c0392b; color: #8e241a; }
+.slot.selected { background: #173a4d; color: #fff; }
+.break { grid-column: 1 / -1; background: #e4e7e9; text-align: center; padding: 8px; border-radius: 6px; }
+
+form { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+input { font: inherit; padding: 8px; border: 1px solid #aab5bc; border-radius: 6px; width: 100%; }
+small { color: #c0392b; min-height: 1.2em; }
+#success { background: #e0f5e6; border: 1px solid #23884a; padding: 10px; border-radius: 6px; }
+[hidden] { display: none !important; }
+
+@media (max-width: 650px) {
+  #booking { flex-direction: column; align-items: stretch; }
+  #slots { grid-template-columns: repeat(2, 1fr); }
+  #steps { flex-wrap: wrap; }
+  #steps li { flex-basis: 40%; }
+}
